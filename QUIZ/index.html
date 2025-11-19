@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic Quiz Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+        Dynamic Quiz Application
+      </h1>
+      <span
+        class="text-xs md:text-sm bg-emerald-600/20 text-emerald-300 px-3 py-1 rounded-full border border-emerald-500/40">
+        Frugal Testing – Frontend
+      </span>
+    </header>
+
+    <!-- ===============================
+         LANDING & START PAGE
+    ===================================-->
+    <section id="landingSection" class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6 shadow-lg">
+
+      <h2 class="text-xl font-semibold mb-4">Select Quiz Settings</h2>
+
+      <div class="grid md:grid-cols-3 gap-4 mb-4">
+
+        <!-- Category -->
+        <div>
+          <label class="block text-sm font-medium mb-2">Category</label>
+          <select id="categorySelect"
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-indigo-500">
+            <option value="">-- Select Category --</option>
+            <option value="javascript">JavaScript</option>
+            <option value="html">HTML</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+
+        <!-- Difficulty -->
+        <div>
+          <label class="block text-sm font-medium mb-2">Difficulty</label>
+          <select id="difficultySelect"
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-indigo-500">
+            <option value="">-- Select Difficulty --</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <!-- Question Count -->
+        <div>
+          <label class="block text-sm font-medium mb-2">Number of Questions</label>
+          <input id="questionCountInput" type="number" min="1" max="20" value="10"
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-indigo-500" />
+        </div>
+
+      </div>
+
+      <!-- Error Message -->
+      <p id="landingError" class="text-sm text-rose-400 mb-3 hidden"></p>
+
+      <!-- Start Button -->
+      <button id="startQuizBtn"
+        class="mt-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500">
+        Start Quiz
+      </button>
+
+    </section>
+
+    <!-- ===============================
+             QUIZ PAGE
+    ===================================-->
+    <section id="quizSection"
+      class="hidden mt-6 bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6 shadow-lg">
+
+      <div class="flex justify-between items-center mb-4">
+
+        <!-- Question Counter -->
+        <div>
+          <p class="text-xs text-slate-400">Question</p>
+          <p id="questionProgress" class="text-sm font-semibold"></p>
+        </div>
+
+        <!-- Timer -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Time Left</span>
+          <span id="timerDisplay"
+            class="text-lg font-mono font-semibold px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
+            00
+          </span>
+        </div>
+      </div>
+
+      <!-- Question Text -->
+      <h2 id="questionText" class="text-lg md:text-xl font-semibold mb-4">
+      </h2>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="space-y-3 mb-5"></div>
+
+      <!-- Navigation Buttons -->
+      <div class="flex justify-between">
+        <button id="prevQuestionBtn" class="px-4 py-2 rounded-xl border border-slate-600 text-sm disabled:opacity-40">
+          Previous
+        </button>
+
+        <button id="nextQuestionBtn" class="px-4 py-2 rounded-xl border border-slate-600 text-sm">
+          Next
+        </button>
+
+        <button id="submitQuizBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500">
+          Submit Quiz
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ===============================
+             RESULT PAGE
+    ===================================-->
+    <section id="resultSection"
+      class="hidden mt-6 bg-slate-800/70 border border-slate-700 rounded-2xl p-5 md:p-6 shadow-lg">
+
+      <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+
+        <div>
+          <h2 class="text-xl font-semibold mb-1">Result Analysis</h2>
+          <p class="text-xs text-slate-400">Full performance breakdown</p>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="restartQuizBtn"
+            class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-600 hover:bg-slate-700/60">
+            Take Another Quiz
+          </button>
+
+          <!-- NEW BACK TO HOME BUTTON -->
+          <button id="goHomeBtn"
+            class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-600 hover:bg-slate-700/60">
+            ⬅ Back to Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid md:grid-cols-4 gap-3 mb-6">
+        <div class="bg-slate-900/60 rounded-2xl p-3 border border-slate-700">
+          <p class="text-xs text-slate-400">Total Questions</p>
+          <p id="summaryTotal" class="text-xl font-semibold"></p>
+        </div>
+
+        <div class="bg-emerald-900/40 rounded-2xl p-3 border border-emerald-700/60">
+          <p class="text-xs text-emerald-200">Correct</p>
+          <p id="summaryCorrect" class="text-xl font-semibold"></p>
+        </div>
+
+        <div class="bg-rose-900/40 rounded-2xl p-3 border border-rose-700/60">
+          <p class="text-xs text-rose-200">Incorrect</p>
+          <p id="summaryIncorrect" class="text-xl font-semibold"></p>
+        </div>
+
+        <div class="bg-slate-900/60 rounded-2xl p-3 border border-slate-700">
+          <p class="text-xs text-slate-400">Score (%)</p>
+          <p id="summaryScore" class="text-xl font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-700">
+          <p class="text-sm font-semibold mb-2">Time Spent Per Question</p>
+          <canvas id="timeChart"></canvas>
+        </div>
+
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-700">
+          <p class="text-sm font-semibold mb-2">Answer Distribution</p>
+          <canvas id="distributionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Question-wise Table -->
+      <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-700 overflow-x-auto">
+        <p class="text-sm font-semibold mb-2">Question-wise Details</p>
+
+        <table class="w-full text-xs md:text-sm">
+          <thead class="text-slate-300 border-b border-slate-700">
+            <tr>
+              <th class="py-2 pr-3 text-left">#</th>
+              <th class="py-2 pr-3 text-left">Question</th>
+              <th class="py-2 pr-3 text-left">Your Answer</th>
+              <th class="py-2 pr-3 text-left">Correct Answer</th>
+              <th class="py-2 text-left">Time (s)</th>
+            </tr>
+          </thead>
+
+          <tbody id="resultTableBody"></tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- JS FILES -->
+  <script src="./questions.js"></script>
+  <script src="./app.js"></script>
+
+</body>
+
+</html>
